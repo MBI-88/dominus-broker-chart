@@ -1,15 +1,24 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: {{ include "..fullname" . }}
+  name: {{ include "dominus-broker.fullname" . }}
   labels:
-    {{- include "..labels" . | nindent 4 }}
+    {{- include "dominus-broker.labels" . | nindent 4 }}
+
 spec:
   type: {{ .Values.service.type }}
+
   ports:
-    - port: {{ .Values.service.port }}
-      targetPort: http
-      protocol: TCP
-      name: http
+    {{- range .Values.service.ports }}
+    - name: {{ .name }}
+      port: {{ .port }}
+      targetPort: {{ .targetPort }}
+      protocol: {{ .protocol | default "TCP" }}
+      {{- if .appProtocol }}
+      appProtocol: {{ .appProtocol }}
+      {{- end }}
+    {{- end }}
+
   selector:
-    {{- include "..selectorLabels" . | nindent 4 }}
+    {{- include "dominus-broker.selectorLabels" . | nindent 4 }}
+
