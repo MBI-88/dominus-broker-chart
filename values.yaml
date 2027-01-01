@@ -95,3 +95,7 @@ autoscaling:
 
 ingress:
   enabled: false
+
+
+httpRoute:
+  enabled: false

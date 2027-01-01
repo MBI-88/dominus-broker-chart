@@ -49,9 +49,6 @@ redis:
   auth:
     enabled: true
 
-  external:
-    host: ""
-    port: 6379
 
 probes:
   startup:
@@ -75,7 +72,7 @@ probes:
     timeoutSeconds: 2
     failureThreshold: 3
 
-  api_token: "dominus@broker1234"
+  api_token: "YOUR_TOKEN_HTTP_HERE"
 
 resources:
   requests:
@@ -94,4 +91,7 @@ autoscaling:
   targetMemoryUtilizationPercentage: 80
 
 ingress:
+  enabled: false
+
+httpRoute:
   enabled: false

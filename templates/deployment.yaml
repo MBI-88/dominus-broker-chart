@@ -83,7 +83,7 @@ spec:
               valueFrom:
                 secretKeyRef:
                   name: {{ .Values.secrets.existingSecret }}
-                  key: {{ .Values.secrets.key.appConfig }}
+                  key: {{ .Values.secrets.key }}
 
           volumeMounts:
             - name: broker-certs

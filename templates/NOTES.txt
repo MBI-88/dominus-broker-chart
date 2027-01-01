@@ -45,7 +45,7 @@ the application configuration.
 
 Expected Secret:
   Name: {{ .Values.secrets.existingSecret }}
-  Key:  {{ .Values.secrets.keys.appConfig }}
+  Key:  {{ .Values.secrets.key }}
 
 The Secret key must contain a valid env.json configuration.
 
